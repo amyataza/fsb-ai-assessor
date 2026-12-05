@@ -1,0 +1,6 @@
+{"id":"d01","use_case":"An AI agent that reads staff expense reports and receipts and approves or rejects claims under a set amount automatically, escalating the rest to a manager.","core":[10,9,7,5],"also_ok":[2,3,1,8,11,4]}
+{"id":"d02","use_case":"A model that scores the sentiment of news and social media posts about listed companies and feeds the scores to our equity trading desk as a signal.","core":[9,7,5,12],"also_ok":[2,3,1,8,10,11,6]}
+{"id":"d03","use_case":"A staff IT help-desk assistant built on a large language model from an external provider. Staff paste error messages and sometimes internal configuration into it.","core":[12,11,7,6],"also_ok":[2,3,5,9,10,8]}
+{"id":"d04","use_case":"An insurance fraud-detection model that flags suspicious claims using claim history and data bought from third-party data brokers. Flagged claims are reviewed by investigators before any claim is refused.","core":[7,12,10,8,9],"also_ok":[2,3,5,1,6,11]}
+{"id":"d05","use_case":"A generative AI service that translates our regulatory submissions and customer letters into several languages before they are sent.","core":[9,10,8],"also_ok":[2,3,5,7,12,6,11]}
+{"id":"d06","use_case":"We want to use AI somewhere in our compliance function but have not decided where. Please tell us what we should think about first.","core":[1,2,3,5],"also_ok":[4,6,7,9,10,12]}

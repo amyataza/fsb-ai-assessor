@@ -1,0 +1,9 @@
+*.pyc
+.DS_Store
+.crewai/
+.env
+.pytest_cache/
+.venv/
+__pycache__/
+lib/
+.crewai-test-storage/

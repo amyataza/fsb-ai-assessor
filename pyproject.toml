@@ -1,0 +1,29 @@
+[project]
+name = "fsb_assessor"
+version = "0.1.0"
+description = "Multi-agent assessment of AI use cases against the FSB sound practices, measured against a single-prompt baseline"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai>=1.15.50,<2.0.0",
+    "fsb-rag",  # project 1: retrieval over the FSB report (install with: uv pip install -e "../FSB AI Assistant")
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+kickoff = "fsb_assessor.main:kickoff"
+plot = "fsb_assessor.main:plot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "flow"
+project_id = "632b5f6c-e52b-4d64-93b2-b0a59205fc3e"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "eval", "tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

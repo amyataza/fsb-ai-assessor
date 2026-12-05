@@ -1,0 +1,17 @@
+{
+  "crew": {
+    "n": 6,
+    "produced": 6,
+    "published_without_human": 4,
+    "recall": 0.772,
+    "precision": 0.837,
+    "citation_validity": 1.0,
+    "citation_validity_before_repair": 0.984,
+    "citations_repaired": 1,
+    "citations_dropped": 0,
+    "avg_calls": 7.0,
+    "avg_tokens": 30577,
+    "avg_seconds": 26.7,
+    "avg_cost_usd": 0.0037
+  }
+}

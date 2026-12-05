@@ -1,0 +1,25 @@
+{"id":"u01","use_case":"A chatbot on our banking app that explains to retail customers why their loan application was declined and what they can do next.","core":[8,10,7,9],"also_ok":[2,3,5,1,11]}
+{"id":"u02","use_case":"A gradient-boosted credit scoring model that automatically approves or declines unsecured personal loans under a set amount, with no human review of declines.","core":[10,8,7,9,5],"also_ok":[2,3,1,11,4]}
+{"id":"u03","use_case":"An AI tool that ranks anti-money-laundering transaction alerts so investigators look at the riskiest first. Investigators still make every decision.","core":[9,10,7,5],"also_ok":[2,3,8,1,4]}
+{"id":"u04","use_case":"A coding assistant bought from an outside vendor, used by our 300 software engineers to write and review code, including for internal banking systems.","core":[12,11,6,7],"also_ok":[2,3,5,4,9]}
+{"id":"u05","use_case":"An internal search assistant that answers staff questions about HR and IT policies, using our policy documents.","core":[9,7,8],"also_ok":[2,3,5,10,11,6]}
+{"id":"u06","use_case":"An AI agent that can execute payments and move funds between accounts on a corporate client's instruction received by email, without a person approving each payment.","core":[10,11,5,9,2],"also_ok":[1,3,7,8,12,4]}
+{"id":"u07","use_case":"A system that reads scanned identity documents and extracts the fields needed for customer onboarding and know-your-customer checks.","core":[7,9,11,12],"also_ok":[2,3,5,10,6,8]}
+{"id":"u08","use_case":"A generative AI tool that drafts first versions of insurance claim decision letters for claims handlers to review and send.","core":[10,8,9],"also_ok":[2,3,5,7,12,6]}
+{"id":"u09","use_case":"A CV-screening model that shortlists job applicants for our bank's graduate programme.","core":[7,8,10,9,5],"also_ok":[2,3,1,6]}
+{"id":"u10","use_case":"A marketing model that decides which customers get which credit card offers, using their transaction history and browsing behaviour on our website.","core":[7,8,5,9],"also_ok":[2,3,1,10,11]}
+{"id":"u11","use_case":"A large language model hosted by an external provider that summarises call-centre conversations and tags complaints, with the transcripts sent to the provider's API.","core":[12,7,11,9],"also_ok":[2,3,5,6,10,8]}
+{"id":"u12","use_case":"A tool that auto-generates sections of our model risk documentation from model code and validation reports.","core":[3,9,10],"also_ok":[2,5,7,4,8,6]}
+{"id":"u13","use_case":"A machine-learning model that prioritises which overdue accounts the collections team calls first.","core":[7,8,9,5],"also_ok":[2,3,10,1,4]}
+{"id":"u14","use_case":"An AI underwriting assistant for life insurance that recommends accept, refer or decline using medical records and lifestyle data.","core":[7,8,10,5,9],"also_ok":[2,3,1,11,12]}
+{"id":"u15","use_case":"A time-series model that forecasts our daily cash and liquidity positions for the treasury desk.","core":[9,5,10],"also_ok":[2,3,7,1,4,11]}
+{"id":"u16","use_case":"An AI system that triages security alerts for our security operations centre and can automatically isolate suspicious laptops from the network.","core":[11,10,9,5],"also_ok":[2,3,1,4,7]}
+{"id":"u17","use_case":"A generative AI assistant that helps our executive office draft board papers and summarise regulatory updates.","core":[8,9,1],"also_ok":[2,3,5,7,10,4,12]}
+{"id":"u18","use_case":"A voice-biometrics system that verifies customers by voice when they phone the contact centre.","core":[7,9,11,5],"also_ok":[2,3,8,10,12,6]}
+{"id":"u19","use_case":"A robo-advisor that builds and rebalances investment portfolios for retail clients based on a questionnaire, with no human adviser involved.","core":[10,8,5,9,1],"also_ok":[2,3,7,4,11]}
+{"id":"u20","use_case":"A model that automatically categorises customers' card transactions into spending categories shown in the mobile app.","core":[9,7],"also_ok":[2,3,5,8,10,4]}
+{"id":"u21","use_case":"A classifier that routes written customer complaints to the right team and flags the ones that look like conduct risk.","core":[9,10,7,8],"also_ok":[2,3,5,1,4]}
+{"id":"u22","use_case":"A pilot where several AI agents negotiate with each other to reconcile trades between our desk and counterparties, with a human only notified of exceptions.","core":[10,5,9,11,2],"also_ok":[1,3,7,8,12,4]}
+{"id":"u23","use_case":"Our bank wants every department to start using AI. The board has asked for a strategy and a plan, and no one yet owns it. There is no specific system yet.","core":[1,2,4,3],"also_ok":[5,6,7,9,10,12]}
+{"id":"u24","use_case":"We are choosing between three vendors for a fraud-detection platform that uses AI models trained on the vendor's pooled data from many banks.","core":[6,12,7,9],"also_ok":[2,3,5,8,10,11]}
+{"id":"u25","use_case":"A retrieval-based chatbot for our wealth managers that answers questions about our own investment products from product sheets and market research.","core":[9,7,8],"also_ok":[2,3,5,10,12,11,6]}

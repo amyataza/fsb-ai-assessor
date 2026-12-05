@@ -1,0 +1,52 @@
+scope_task:
+  description: >
+    Analyse this AI use case description and extract its facts.
+    Where the description is silent, write "not stated".
+
+    USE CASE: {use_case}
+  expected_output: >
+    A structured use case: summary, users, data, autonomy and stage.
+  agent: scoper
+
+evidence_task:
+  description: >
+    Search the FSB report for passages relevant to the use case. Make 4 to 6 focused searches
+    that together cover the risks this use case raises (for example oversight, explainability,
+    data, third parties, security, materiality). Report only passages the search tool returned.
+  expected_output: >
+    The relevant passages, each kept exactly as returned with its [p. N] marker, grouped by topic.
+  agent: retriever
+  context:
+    - scope_task
+
+assess_task:
+  description: >
+    Assess the use case against the 12 FSB sound practices:
+    {practices}
+
+    List only practices that genuinely apply. For each: why it applies to THIS use case,
+    its status (addressed, partly_addressed or not_addressed, judged only from the description),
+    the missing evidence, the single best next question, and at least one citation.
+    A citation is a PDF page from a [p. N] marker in the evidence plus an exact phrase of
+    6 to 25 words copied from that page. Never cite anything not in the evidence.
+    {review_feedback}
+  expected_output: >
+    A structured assessment with findings and an overall confidence between 0 and 1.
+  agent: assessor
+  context:
+    - scope_task
+    - evidence_task
+
+challenge_task:
+  description: >
+    Review the assessment. Check three things: (1) a practice that clearly applies is missing,
+    (2) a listed practice does not apply to this use case, (3) a finding's reasoning goes beyond
+    what the description and the evidence support. Approve only if you find no concrete problem.
+    Do not invent problems.
+  expected_output: >
+    A verdict: approved or not, the specific issues, missing practice numbers and unsupported practice numbers.
+  agent: challenger
+  context:
+    - scope_task
+    - evidence_task
+    - assess_task

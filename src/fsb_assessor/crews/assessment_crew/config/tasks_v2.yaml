@@ -1,0 +1,64 @@
+scope_task:
+  description: >
+    Extract the facts of this AI use case. Treat the system as an AI system. Where the description is silent
+    on a fact, write "not stated".
+
+    USE CASE: {use_case}
+  expected_output: >
+    A structured use case: summary, users, data, autonomy and stage.
+  agent: scoper
+
+evidence_task:
+  description: >
+    Search the FSB report for passages relevant to the use case. Make 4 to 6 focused searches that together
+    cover the risks this use case raises (for example oversight, explainability, data, third parties, security,
+    materiality, performance). Report only passages the search tool returned.
+  expected_output: >
+    The relevant passages, each kept exactly as returned with its [p. N] marker, grouped by topic.
+  agent: retriever
+  context:
+    - scope_task
+
+assess_task:
+  description: >
+    Assess the use case against the 12 FSB sound practices:
+    {practices}
+
+    Rules:
+    1. List the practices that most clearly apply, usually 3 to 8. Do not list a practice just because it is general.
+    2. A practice applies when this use case could plausibly trigger it. A fact the description does not state is
+       missing evidence: put it in missing_evidence. It is never a reason to leave the practice out.
+    3. For each practice give: why it applies to THIS use case, its status (addressed, partly_addressed or
+       not_addressed, judged only from the description), the missing evidence, the single best next question,
+       and at least one citation.
+    4. A citation is a PDF page from a [p. N] marker in the evidence plus an exact phrase of 6 to 25 words copied
+       from that page.
+    {review_feedback}
+  expected_output: >
+    A structured assessment with findings and an overall confidence between 0 and 1.
+  agent: assessor
+  context:
+    - scope_task
+    - evidence_task
+
+challenge_task:
+  description: >
+    Review the assessment against the 12 practices:
+    {practices}
+
+    Look for two kinds of concrete error only: (1) a practice that clearly applies to this use case but is missing;
+    (2) a listed practice that clearly does not apply. Do not object that the description is vague or that facts are
+    unstated.
+
+    Status means what the DESCRIPTION says, not whether a practice applies: a practice marked not_addressed or
+    partly_addressed is still applicable, so never call it unsupported for that reason.
+
+    Only the lists count. Put a practice number in missing_practices or unsupported_practices only for a concrete error.
+    Anything softer goes in issues as a short note (at most three, each naming a practice number).
+  expected_output: >
+    A verdict: approved or not, the specific issues, missing practice numbers and unsupported practice numbers.
+  agent: challenger
+  context:
+    - scope_task
+    - evidence_task
+    - assess_task

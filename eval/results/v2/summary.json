@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "n": 25,
+    "produced": 25,
+    "published_without_human": 25,
+    "recall": 0.939,
+    "precision": 0.877,
+    "citation_validity": 1.0,
+    "citation_validity_before_repair": 0.935,
+    "citations_repaired": 14,
+    "citations_dropped": 0,
+    "avg_calls": 1.0,
+    "avg_tokens": 3634,
+    "avg_seconds": 7.5,
+    "avg_cost_usd": 0.0008
+  },
+  "crew_no_challenger": {
+    "n": 25,
+    "produced": 25,
+    "published_without_human": 24,
+    "recall": 0.868,
+    "precision": 0.867,
+    "citation_validity": 1.0,
+    "citation_validity_before_repair": 0.894,
+    "citations_repaired": 21,
+    "citations_dropped": 10,
+    "avg_calls": 5.0,
+    "avg_tokens": 21618,
+    "avg_seconds": 22.3,
+    "avg_cost_usd": 0.0029
+  },
+  "crew": {
+    "n": 25,
+    "produced": 25,
+    "published_without_human": 23,
+    "recall": 0.942,
+    "precision": 0.88,
+    "citation_validity": 1.0,
+    "citation_validity_before_repair": 0.885,
+    "citations_repaired": 33,
+    "citations_dropped": 4,
+    "avg_calls": 7.4,
+    "avg_tokens": 33220,
+    "avg_seconds": 28.7,
+    "avg_cost_usd": 0.0041
+  }
+}
