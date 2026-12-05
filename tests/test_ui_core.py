@@ -12,13 +12,27 @@ def test_clean_rejects_short_and_long():
     assert core.clean("  A chatbot   that explains\nloan declines  ") == "A chatbot that explains loan declines"
 
 
-def test_run_budget(monkeypatch):
+def test_daily_budget_resets_next_day(monkeypatch):
     monkeypatch.setattr(core, "MAX_RUNS", 2)
     core.reset_runs()
-    core.reserve_run()
-    core.reserve_run()
+    core.reserve_run("a", now=1_000_000)
+    core.reserve_run("b", now=1_000_010)
     with pytest.raises(core.InputRefused):
-        core.reserve_run()
+        core.reserve_run("c", now=1_000_020)
+    core.reserve_run("c", now=1_000_000 + 86_400)  # a new UTC day
+    core.reset_runs()
+
+
+def test_per_visitor_hourly_limit(monkeypatch):
+    monkeypatch.setattr(core, "MAX_RUNS", 0)
+    monkeypatch.setattr(core, "PER_CLIENT_HOURLY", 2)
+    core.reset_runs()
+    core.reserve_run("a", now=5_000)
+    core.reserve_run("a", now=5_100)
+    with pytest.raises(core.InputRefused):
+        core.reserve_run("a", now=5_200)
+    core.reserve_run("b", now=5_200)  # someone else is unaffected
+    core.reserve_run("a", now=5_000 + 3_700)  # the window has passed
     core.reset_runs()
 
 

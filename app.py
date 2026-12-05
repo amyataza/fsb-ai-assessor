@@ -7,13 +7,23 @@ Each assessment spends a little on the model provider (about $0.001 for the sing
 prices in the README). Do not enter confidential data: the provider logs prompts.
 """
 import json
+import os
+import sys
 from pathlib import Path
 
-import gradio as gr
-
-from fsb_assessor import ui_core as core
-
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))  # lets `python app.py` work with no PYTHONPATH, as on a Space
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+if os.environ.get("SPACE_ID"):  # running on a Hugging Face Space: public, so spending is capped
+    os.environ.setdefault("ASSESSOR_MODEL", "deepseek/deepseek-v4.1-flash")
+    os.environ.setdefault("CREWAI_STORAGE_DIR", "/tmp/crewai")
+    os.environ.setdefault("UI_MAX_RUNS", "60")
+    os.environ.setdefault("UI_PER_CLIENT_HOURLY", "4")
+
+import gradio as gr  # noqa: E402
+
+from fsb_assessor import ui_core as core  # noqa: E402
 MODES = ["Compare both", "Single call only", "Full crew only"]
 NOTICE = (
     "Unofficial and non-commercial; not affiliated with or endorsed by the FSB. "
@@ -22,12 +32,20 @@ NOTICE = (
 )
 
 
-def assess(use_case: str, mode: str):
+def client_id(request: gr.Request | None) -> str:
+    """Behind a proxy the real visitor address is the first X-Forwarded-For entry."""
+    if request is None:
+        return "local"
+    fwd = (request.headers or {}).get("x-forwarded-for", "")
+    return fwd.split(",")[0].strip() or (request.client.host if request.client else "local")
+
+
+def assess(use_case: str, mode: str, request: gr.Request):
     """A generator: the single call shows as soon as it finishes, then the crew."""
     blank = ("", "")
     try:
         text = core.clean(use_case)
-        core.reserve_run()
+        core.reserve_run(client_id(request))
     except core.InputRefused as e:
         raise gr.Error(str(e))
     left = right = blank
@@ -89,4 +107,6 @@ with gr.Blocks(title="Crew or single prompt? FSB use-case assessment") as demo:
         gr.Dataframe(saved_results(), headers=["", "Single call", "Crew without Challenger", "Full crew"], interactive=False)
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=2).launch(server_name="127.0.0.1", theme=gr.themes.Soft())
+    demo.queue(default_concurrency_limit=2).launch(
+        server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"), server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7860")), theme=gr.themes.Soft()
+    )

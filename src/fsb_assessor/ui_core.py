@@ -5,6 +5,7 @@ show them side by side. Guards keep a public or shared run from spending money b
 """
 import os
 import threading
+import time
 from dataclasses import dataclass
 
 from .baseline import run_baseline
@@ -18,7 +19,9 @@ PRICE_OUT = float(os.environ.get("PRICE_OUT", "0.48"))
 
 MIN_CHARS = 15
 MAX_CHARS = 1500
-MAX_RUNS = int(os.environ.get("UI_MAX_RUNS", "40"))  # assessments per server process; 0 means unlimited
+# Spending guards. 0 means unlimited. Locally both are off by default; app.py sets them when it runs on a Space.
+MAX_RUNS = int(os.environ.get("UI_MAX_RUNS", "40"))  # assessments per UTC day for the whole server
+PER_CLIENT_HOURLY = int(os.environ.get("UI_PER_CLIENT_HOURLY", "0"))  # assessments per visitor per hour
 
 EXAMPLES = [
     "A chatbot that explains to retail customers why their loan application was declined.",
@@ -52,22 +55,33 @@ class Outcome:
 
 
 _lock = threading.Lock()
+_day = ""
 _runs = 0
+_by_client: dict[str, list[float]] = {}
 
 
-def reserve_run() -> None:
-    """Count a run before it starts; refuse once the per-process budget is used up."""
-    global _runs
+def reserve_run(client: str = "local", now: float | None = None) -> None:
+    """Count a run before it starts; refuse once the daily or per-visitor budget is used up."""
+    global _day, _runs
+    now = time.time() if now is None else now
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
     with _lock:
+        if today != _day:
+            _day, _runs = today, 0
         if MAX_RUNS and _runs >= MAX_RUNS:
-            raise InputRefused(f"This server has reached its limit of {MAX_RUNS} assessments. Restart it to continue.")
+            raise InputRefused("This demo has reached its limit of assessments for today (it runs on a small paid budget). Please try tomorrow, or run it yourself from the repository.")
+        recent = [t for t in _by_client.get(client, []) if now - t < 3600]
+        if PER_CLIENT_HOURLY and len(recent) >= PER_CLIENT_HOURLY:
+            raise InputRefused(f"Limit of {PER_CLIENT_HOURLY} assessments per hour per visitor reached. Please try again later.")
+        _by_client[client] = recent + [now]
         _runs += 1
 
 
 def reset_runs() -> None:
-    global _runs
+    global _day, _runs
     with _lock:
-        _runs = 0
+        _day, _runs = "", 0
+        _by_client.clear()
 
 
 def clean(use_case: str) -> str:

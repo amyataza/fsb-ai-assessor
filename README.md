@@ -171,7 +171,7 @@ python scripts/roi.py
 
 ### The local web UI
 
-`app.py` is a Gradio app with two tabs. *Assess a use case* runs the single call, the crew, or both side by side on the same input, and shows each brief with its route, model calls, tokens, time and estimated cost. *Saved results* shows the 25-case table. Each click spends real model money (about $0.0007 for the single call and $0.003 to $0.004 for the crew in my runs), so it is local only: inputs are limited to 1,500 characters and a process stops after 40 assessments (`UI_MAX_RUNS`). Cost uses the list prices above; set `PRICE_IN` and `PRICE_OUT` if you change the model. I ran one comparison through it; the rest of its logic is covered by offline tests.
+`app.py` is a Gradio app with two tabs. *Assess a use case* runs the single call, the crew, or both side by side on the same input, and shows each brief with its route, model calls, tokens, time and estimated cost. *Saved results* shows the 25-case table. Each click spends real model money (about $0.0007 for the single call and $0.003 to $0.004 for the crew in my runs), so it is local only: inputs are limited to 1,500 characters and a server stops after 40 assessments a day (`UI_MAX_RUNS`). Cost uses the list prices above; set `PRICE_IN` and `PRICE_OUT` if you change the model. I ran one comparison through it; the rest of its logic is covered by offline tests.
 
 ## CrewAI skills for coding agents
 

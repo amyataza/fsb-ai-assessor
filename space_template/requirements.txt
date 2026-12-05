@@ -1,0 +1,8 @@
+crewai==1.15.50
+gradio==6.33.0
+fastembed==0.7.4
+qdrant-client==1.14.3
+numpy==2.5.5
+pypdf==7.2.0
+pydantic-settings==2.16.4
+httpx==0.28.1
