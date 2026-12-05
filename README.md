@@ -171,7 +171,11 @@ python scripts/roi.py
 
 ### The local web UI
 
-`app.py` is a Gradio app with two tabs. *Assess a use case* runs the single call, the crew, or both side by side on the same input, and shows each brief with its route, model calls, tokens, time and estimated cost. *Saved results* shows the 25-case table. Each click spends real model money (about $0.0007 for the single call and $0.003 to $0.004 for the crew in my runs), so it is local only: inputs are limited to 1,500 characters and a server stops after 40 assessments a day (`UI_MAX_RUNS`). Cost uses the list prices above; set `PRICE_IN` and `PRICE_OUT` if you change the model. I ran one comparison through it; the rest of its logic is covered by offline tests.
+![The comparison view: the single call and the crew side by side on the same use case, with route, model calls, tokens, time and cost](docs/ui-compare.png)
+
+`app.py` is a Gradio app with two tabs. *Assess a use case* runs the single call, the crew, or both side by side on the same input, and shows each brief with its route, model calls, tokens, time and estimated cost. *Saved results* shows the 25-case table. Each click spends real model money (about $0.0007 for the single call and $0.003 to $0.004 for the crew in my runs), so it is local only: inputs are limited to 1,500 characters and a server stops after 40 assessments a day (`UI_MAX_RUNS`). Cost uses the list prices above; set `PRICE_IN` and `PRICE_OUT` if you change the model. The screenshot above is a real run (single call 1 call, 6.5 s, about $0.0008; crew 7 calls, 28.3 s, about $0.0037). The saved-results tab is in [`docs/ui-saved-results.png`](docs/ui-saved-results.png). The caps and input checks are covered by offline tests.
+
+**Why it is not hosted.** Peak memory during one comparison was about 530 MB (145 MB idle), above Render's 512 MB free tier, and Hugging Face now requires a paid plan for Gradio and Docker Spaces. A Docker Space bundle is built by `scripts/build_space.py` and tested locally, but I have not deployed it, and I could not test its Docker image build.
 
 ## CrewAI skills for coding agents
 
