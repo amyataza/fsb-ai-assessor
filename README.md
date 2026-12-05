@@ -6,7 +6,7 @@ Give it a plain-language AI use case, such as *"a chatbot that explains loan dec
 
 > **Unofficial and non-commercial.** Not affiliated with or endorsed by the FSB. Quotes come from the FSB report, with page and link. The model provider logs prompts: do not enter confidential data. No live demo: a crew run makes about 7 model calls, so this ships as code, saved results and a calculator.
 
-**Three inputs worth trying** (there is no live demo, so run them locally with the commands under [Run it](#run-it)):
+**Three inputs worth trying** (there is no hosted demo, so run them in the local web UI or the command line; see [Run it](#run-it)):
 1. *A chatbot that explains loan declines to customers.* A clear, common case.
 2. *A model that scores the sentiment of news about listed companies and feeds a trading desk.* Same family of problem, different words and different risks.
 3. *We want to use AI somewhere in our compliance function but have not decided where.* Deliberately vague, to see how it behaves with thin input. This is one of the six tuning cases.
@@ -15,7 +15,7 @@ Give it a plain-language AI use case, such as *"a chatbot that explains loan dec
 
 | The question | What was done | Where to see it |
 | --- | --- | --- |
-| **Does it work?** | A CrewAI Flow with four agents, a citation guardrail, a revision pass and routing to human review; 14 offline tests with a stub model. | [`src/fsb_assessor/`](src/fsb_assessor), [`tests/`](tests) |
+| **Does it work?** | A CrewAI Flow with four agents, a citation guardrail, a revision pass and routing to human review; 18 offline tests with a stub model. | [`src/fsb_assessor/`](src/fsb_assessor), [`tests/`](tests) |
 | **Is it measured?** | 25 use cases with an expected-practices rubric written before any run; three setups; two prompt versions; a separate 6-case set used only for tuning. | [Results](#results), [`eval/`](eval) |
 | **Are the limits stated?** | Rubric drafted with Claude, single runs, repaired quotes not checked for meaning, and more. | [Honest limits](#honest-limits) |
 | **Does it pay?** | A calculator with a measured model cost and hypothetical labour inputs, plus the volume below which it does not pay. | [ROI](#roi-what-this-would-be-worth), [`scripts/roi.py`](scripts/roi.py) |
@@ -160,12 +160,18 @@ The calculator (`python scripts/roi.py`) uses one measured input, the model cost
 uv venv && uv pip install crewai pytest
 uv pip install -e "../FSB AI Assistant"        # project 1: the report index
 cp .env.example .env                            # add OPENROUTER_API_KEY and ASSESSOR_MODEL
+uv pip install -e ".[ui]"                       # optional: the local web UI
+PYTHONPATH=src python app.py                    # http://127.0.0.1:7860, runs the single call and the crew side by side
 PYTHONPATH=src python -m fsb_assessor.main "A chatbot that explains loan declines to customers"
 PYTHONPATH=src python eval/run.py crew --limit 3          # PROMPTS_VERSION=v1 to reproduce v1; --set dev for the tuning set
 PYTHONPATH=src python eval/score.py --version v2 --price-in 0.05 --price-out 0.48
-PYTHONPATH=src python -m pytest                           # 14 tests, no model calls
+PYTHONPATH=src python -m pytest                           # 18 tests, no model calls
 python scripts/roi.py
 ```
+
+### The local web UI
+
+`app.py` is a Gradio app with two tabs. *Assess a use case* runs the single call, the crew, or both side by side on the same input, and shows each brief with its route, model calls, tokens, time and estimated cost. *Saved results* shows the 25-case table. Each click spends real model money (about $0.0007 for the single call and $0.003 to $0.004 for the crew in my runs), so it is local only: inputs are limited to 1,500 characters and a process stops after 40 assessments (`UI_MAX_RUNS`). Cost uses the list prices above; set `PRICE_IN` and `PRICE_OUT` if you change the model. I ran one comparison through it; the rest of its logic is covered by offline tests.
 
 ## CrewAI skills for coding agents
 
